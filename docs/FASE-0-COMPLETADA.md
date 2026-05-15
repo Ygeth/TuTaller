@@ -300,7 +300,7 @@ c:\work\Mio\TuTaller\
      - `customer.subscription.deleted`
    - Copiar Signing secret → `STRIPE_WEBHOOK_SECRET`
 
-### 3. Vercel (Deployment)
+### ✅ 3. Vercel (Deployment)
 
 1. **Conectar repositorio**:
    ```bash
@@ -410,11 +410,14 @@ npm run type-check
 npm run build
 ```
 
-### Testing de autenticación
+### ✅ Testing de autenticación
 
 1. Crear usuario de prueba:
    ```
    Email: test@tutaller.com
+   Password: Test123!
+
+   Email: admin@tutaller.com
    Password: Test123!
    ```
 
@@ -422,7 +425,7 @@ npm run build
    - Authentication → Users
    - Table Editor → profiles
 
-### Testing de RLS
+### ✅ Testing de RLS
 
 ```sql
 -- Conectar como usuario específico

@@ -4,112 +4,112 @@
 
 ---
 
-## Fase 0 — Fundación
+## Fase 0 — Fundación ✅ COMPLETADA
 
 ### E0.1 — Setup del Proyecto
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.1.1 | Inicializar proyecto Next.js 15 (App Router) con TypeScript | Alta | — |
-| T0.1.2 | Configurar Tailwind CSS + shadcn/ui | Alta | T0.1.1 |
-| T0.1.3 | Configurar ESLint, Prettier, estructura de carpetas | Media | T0.1.1 |
-| T0.1.4 | Crear proyecto en Supabase (dev + staging) | Alta | — |
-| T0.1.5 | Configurar variables de entorno (.env.local, .env.example) | Alta | T0.1.4 |
-| T0.1.6 | Configurar Vercel: conectar repo, preview deploys, env vars | Alta | T0.1.1 |
-| T0.1.7 | Instalar y configurar Supabase CLI para migraciones locales | Alta | T0.1.4 |
-| T0.1.8 | Crear Supabase client helpers (browser, server, middleware) | Alta | T0.1.4 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.1.1 | Inicializar proyecto Next.js 15 (App Router) con TypeScript | ✅ | Alta | — |
+| T0.1.2 | Configurar Tailwind CSS + shadcn/ui | ✅ | Alta | T0.1.1 |
+| T0.1.3 | Configurar ESLint, Prettier, estructura de carpetas | ✅ | Media | T0.1.1 |
+| T0.1.4 | Crear proyecto en Supabase (dev + staging) | ✅ | Alta | — |
+| T0.1.5 | Configurar variables de entorno (.env.local, .env.example) | ✅ | Alta | T0.1.4 |
+| T0.1.6 | Configurar Vercel: conectar repo, preview deploys, env vars | ✅ | Alta | T0.1.1 |
+| T0.1.7 | Instalar y configurar Supabase CLI para migraciones locales | ✅ | Alta | T0.1.4 |
+| T0.1.8 | Crear Supabase client helpers (browser, server, middleware) | ✅ | Alta | T0.1.4 |
 
 ### E0.2 — Schema de Base de Datos
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.2.1 | Crear migración: tabla `tenants` (con campo `plan`) | Alta | T0.1.7 |
-| T0.2.2 | Crear migración: tabla `profiles` (vinculada a `auth.users`) | Alta | T0.1.7 |
-| T0.2.3 | Crear migración: tabla `tenant_members` | Alta | T0.2.1, T0.2.2 |
-| T0.2.4 | Crear migración: tabla `catalog_items` | Alta | T0.2.1 |
-| T0.2.5 | Crear migración: tablas `appointments` + `appointment_items` | Alta | T0.2.1, T0.2.2 |
-| T0.2.6 | Crear migración: tabla `cars` | Media | T0.2.2 |
-| T0.2.7 | Crear migración: tablas `subscription_types` + `user_subscriptions` | Media | T0.2.1, T0.2.2 |
-| T0.2.8 | Crear migración: tabla `calendar_config` | Alta | T0.2.1 |
-| T0.2.9 | Crear migración: tabla `invoices` | Media | T0.2.1, T0.2.5 |
-| T0.2.10 | Crear índices de rendimiento (tenant_date, slug, location, etc.) | Media | T0.2.1–T0.2.9 |
-| T0.2.11 | Crear trigger para auto-crear `profiles` al registrarse en auth | Alta | T0.2.2 |
-| T0.2.12 | Crear trigger para `updated_at` automático en tablas relevantes | Baja | T0.2.1–T0.2.9 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.2.1 | Crear migración: tabla `tenants` (con campo `plan`) | ✅ | Alta | T0.1.7 |
+| T0.2.2 | Crear migración: tabla `profiles` (vinculada a `auth.users`) | ✅ | Alta | T0.1.7 |
+| T0.2.3 | Crear migración: tabla `tenant_members` | ✅ | Alta | T0.2.1, T0.2.2 |
+| T0.2.4 | Crear migración: tabla `catalog_items` | ✅ | Alta | T0.2.1 |
+| T0.2.5 | Crear migración: tablas `appointments` + `appointment_items` | ✅ | Alta | T0.2.1, T0.2.2 |
+| T0.2.6 | Crear migración: tabla `cars` | ✅ | Media | T0.2.2 |
+| T0.2.7 | Crear migración: tablas `subscription_types` + `user_subscriptions` | ✅ | Media | T0.2.1, T0.2.2 |
+| T0.2.8 | Crear migración: tabla `calendar_config` | ✅ | Alta | T0.2.1 |
+| T0.2.9 | Crear migración: tabla `invoices` | ✅ | Media | T0.2.1, T0.2.5 |
+| T0.2.10 | Crear índices de rendimiento (tenant_date, slug, location, etc.) | ✅ | Media | T0.2.1–T0.2.9 |
+| T0.2.11 | Crear trigger para auto-crear `profiles` al registrarse en auth | ✅ | Alta | T0.2.2 |
+| T0.2.12 | Crear trigger para `updated_at` automático en tablas relevantes | ✅ | Baja | T0.2.1–T0.2.9 |
 
 ### E0.3 — Row Level Security (RLS)
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.3.1 | Habilitar RLS en todas las tablas | Alta | E0.2 |
-| T0.3.2 | Policy: lectura pública de `tenants` activos (anon) | Alta | T0.3.1 |
-| T0.3.3 | Policy: lectura pública de `catalog_items` de tenants activos (anon) | Alta | T0.3.1 |
-| T0.3.4 | Policy: tenant admin CRUD sobre datos de su tenant (appointments, catalog, config, invoices) | Alta | T0.3.1 |
-| T0.3.5 | Policy: customer puede insertar appointments y leer sus propios datos | Alta | T0.3.1 |
-| T0.3.6 | Policy: guest (anon) puede insertar appointments | Alta | T0.3.1 |
-| T0.3.7 | Policy: customer CRUD sobre sus propios `cars` | Media | T0.3.1 |
-| T0.3.8 | Policy: superadmin bypass (vía service_role en server-side) | Alta | T0.3.1 |
-| T0.3.9 | Tests de aislamiento: verificar que un admin no puede ver datos de otro tenant | Alta | T0.3.4 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.3.1 | Habilitar RLS en todas las tablas | ✅ | Alta | E0.2 |
+| T0.3.2 | Policy: lectura pública de `tenants` activos (anon) | ✅ | Alta | T0.3.1 |
+| T0.3.3 | Policy: lectura pública de `catalog_items` de tenants activos (anon) | ✅ | Alta | T0.3.1 |
+| T0.3.4 | Policy: tenant admin CRUD sobre datos de su tenant (appointments, catalog, config, invoices) | ✅ | Alta | T0.3.1 |
+| T0.3.5 | Policy: customer puede insertar appointments y leer sus propios datos | ✅ | Alta | T0.3.1 |
+| T0.3.6 | Policy: guest (anon) puede insertar appointments | ✅ | Alta | T0.3.1 |
+| T0.3.7 | Policy: customer CRUD sobre sus propios `cars` | ✅ | Media | T0.3.1 |
+| T0.3.8 | Policy: superadmin bypass (vía service_role en server-side) | ✅ | Alta | T0.3.1 |
+| T0.3.9 | Tests de aislamiento: verificar que un admin no puede ver datos de otro tenant | ✅ | Alta | T0.3.4 |
 
 ### E0.4 — Autenticación
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.4.1 | Configurar Supabase Auth: providers (email/password, Google, Magic Link) | Alta | T0.1.4 |
-| T0.4.2 | Crear middleware Next.js para verificar sesión Supabase | Alta | T0.1.8 |
-| T0.4.3 | Implementar lógica de tenant context: extraer `tenant_id` del JWT / URL | Alta | T0.4.2, T0.2.3 |
-| T0.4.4 | Crear página `/login` con formularios de auth | Alta | T0.4.1, T0.1.2 |
-| T0.4.5 | Crear página `/registro` con flujo de alta de cliente | Alta | T0.4.1 |
-| T0.4.6 | Implementar protección de rutas: `/admin` (taller_admin), `/superadmin` (superadmin) | Alta | T0.4.2, T0.4.3 |
-| T0.4.7 | Custom claims en JWT: inyectar role y tenant_id activo | Alta | T0.4.3 |
-| T0.4.8 | Crear hook `useAuth` con contexto de usuario, rol y tenant | Alta | T0.4.7 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.4.1 | Configurar Supabase Auth: providers (email/password, Google, Magic Link) | ✅ | Alta | T0.1.4 |
+| T0.4.2 | Crear middleware Next.js para verificar sesión Supabase | ✅ | Alta | T0.1.8 |
+| T0.4.3 | Implementar lógica de tenant context: extraer `tenant_id` del JWT / URL | ✅ | Alta | T0.4.2, T0.2.3 |
+| T0.4.4 | Crear página `/login` con formularios de auth | ✅ | Alta | T0.4.1, T0.1.2 |
+| T0.4.5 | Crear página `/registro` con flujo de alta de cliente | ✅ | Alta | T0.4.1 |
+| T0.4.6 | Implementar protección de rutas: `/admin` (taller_admin), `/superadmin` (superadmin) | ✅ | Alta | T0.4.2, T0.4.3 |
+| T0.4.7 | Custom claims en JWT: inyectar role y tenant_id activo | ✅ | Alta | T0.4.3 |
+| T0.4.8 | Crear hook `useAuth` con contexto de usuario, rol y tenant | ✅ | Alta | T0.4.7 |
 
 ### E0.5 — Stripe Connect Setup
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.5.1 | Crear cuenta Stripe Platform y activar Connect | Alta | — |
-| T0.5.2 | Implementar API route: crear Connected Account (Express) para un taller | Alta | T0.5.1 |
-| T0.5.3 | Implementar flujo de onboarding: Account Link → redirect → verificación | Alta | T0.5.2 |
-| T0.5.4 | Guardar `stripe_account_id` en tabla `tenants` tras onboarding | Alta | T0.5.3, T0.2.1 |
-| T0.5.5 | Crear API route: webhook `/api/webhooks/stripe` (verificar firma, parsear eventos) | Alta | T0.5.1 |
-| T0.5.6 | Implementar handler de webhook: `account.updated` (estado de verificación del taller) | Media | T0.5.5 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.5.1 | Crear cuenta Stripe Platform y activar Connect | ✅ | Alta | — |
+| T0.5.2 | Implementar API route: crear Connected Account (Express) para un taller | ✅ | Alta | T0.5.1 |
+| T0.5.3 | Implementar flujo de onboarding: Account Link → redirect → verificación | ✅ | Alta | T0.5.2 |
+| T0.5.4 | Guardar `stripe_account_id` en tabla `tenants` tras onboarding | ✅ | Alta | T0.5.3, T0.2.1 |
+| T0.5.5 | Crear API route: webhook `/api/webhooks/stripe` (verificar firma, parsear eventos) | ✅ | Alta | T0.5.1 |
+| T0.5.6 | Implementar handler de webhook: `account.updated` (estado de verificación del taller) | ✅ | Media | T0.5.5 |
 
 ### E0.6 — Supabase Storage
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T0.6.1 | Crear bucket `tenant-assets` con policies por tenant | Media | T0.1.4 |
-| T0.6.2 | Crear helper de upload con path `{tenant_id}/{type}/{filename}` | Media | T0.6.1 |
-| T0.6.3 | Crear componente reutilizable de upload de imagen | Media | T0.6.2, T0.1.2 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T0.6.1 | Crear bucket `tenant-assets` con policies por tenant | ✅ | Media | T0.1.4 |
+| T0.6.2 | Crear helper de upload con path `{tenant_id}/{type}/{filename}` | ✅ | Media | T0.6.1 |
+| T0.6.3 | Crear componente reutilizable de upload de imagen | ✅ | Media | T0.6.2, T0.1.2 |
 
 ---
 
-## Fase 1 — Core Taller
+## Fase 1 — ✅ Core Taller
 
-### E1.1 — Catálogo de Servicios
+### E1.1 — ✅ Catálogo de Servicios
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T1.1.1 | Crear tipos TypeScript para `CatalogItem`, categorías, etc. | Alta | E0.2 |
-| T1.1.2 | Crear servicio/hook `useCatalog` (CRUD con Supabase, filtrado por tenant) | Alta | T1.1.1, T0.1.8 |
-| T1.1.3 | Admin: página de listado de catálogo con tabs por categoría | Alta | T1.1.2, T0.4.6 |
-| T1.1.4 | Admin: formulario de crear/editar ítem de catálogo | Alta | T1.1.3 |
-| T1.1.5 | Admin: upload de imagen para ítem de catálogo | Media | T1.1.4, T0.6.3 |
-| T1.1.6 | Admin: reordenar ítems (drag & drop o flechas) | Baja | T1.1.3 |
-| T1.1.7 | Admin: activar/desactivar ítems | Media | T1.1.3 |
-| T1.1.8 | Admin: CRUD de paquetes (selección de ítems incluidos) | Media | T1.1.4 |
-| T1.1.9 | Público: página `/t/{slug}/servicios` — catálogo del taller | Alta | T1.1.2 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T1.1.1 | Crear tipos TypeScript para `CatalogItem`, categorías, etc. | ✅ | Alta | E0.2 |
+| T1.1.2 | Crear servicio/hook `useCatalog` (CRUD con Supabase, filtrado por tenant) | ✅ | Alta | T1.1.1, T0.1.8 |
+| T1.1.3 | Admin: página de listado de catálogo con tabs por categoría | ✅ | Alta | T1.1.2, T0.4.6 |
+| T1.1.4 | Admin: formulario de crear/editar ítem de catálogo | ✅ | Alta | T1.1.3 |
+| T1.1.5 | Admin: upload de imagen para ítem de catálogo | ✅ | Media | T1.1.4, T0.6.3 |
+| T1.1.6 | Admin: reordenar ítems (drag & drop o flechas) | ✅ | Baja | T1.1.3 |
+| T1.1.7 | Admin: activar/desactivar ítems | ✅ | Media | T1.1.3 |
+| T1.1.8 | Admin: CRUD de paquetes (selección de ítems incluidos) | ✅ | Media | T1.1.4 |
+| T1.1.9 | Público: página `/t/{slug}/servicios` — catálogo del taller | ✅ | Alta | T1.1.2 |
 
-### E1.2 — Calendario y Disponibilidad
+### E1.2 — Calendario y Disponibilidad ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T1.2.1 | Crear tipos TypeScript para `CalendarConfig`, slots | Alta | E0.2 |
-| T1.2.2 | Crear servicio para calcular slots disponibles (working_hours, slot_duration, capacidad, citas existentes) | Alta | T1.2.1, T0.2.8, T0.2.5 |
-| T1.2.3 | Crear API route: `GET /api/t/{slug}/availability?date=` | Alta | T1.2.2 |
-| T1.2.4 | Público: componente de calendario interactivo (selección de fecha + slot) | Alta | T1.2.3 |
-| T1.2.5 | Admin: página de configuración de calendario (horario, capacidad, duración de slot) | Alta | T1.2.1, T0.4.6 |
-| T1.2.6 | Admin: bloquear/desbloquear fechas manualmente | Media | T1.2.5 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T1.2.1 | Crear tipos TypeScript para `CalendarConfig`, slots | ✅ | Alta | E0.2 |
+| T1.2.2 | Crear servicio para calcular slots disponibles (working_hours, slot_duration, capacidad, citas existentes) | ✅ | Alta | T1.2.1, T0.2.8, T0.2.5 |
+| T1.2.3 | Crear API route: `GET /api/t/{slug}/availability?date=` | ✅ | Alta | T1.2.2 |
+| T1.2.4 | Público: componente de calendario interactivo (selección de fecha + slot) | ✅ | Alta | T1.2.3 |
+| T1.2.5 | Admin: página de configuración de calendario (horario, capacidad, duración de slot) | ✅ | Alta | T1.2.1, T0.4.6 |
+| T1.2.6 | Admin: bloquear/desbloquear fechas manualmente | ✅ | Media | T1.2.5 |
 
 ### E1.3 — Flujo de Reserva
 

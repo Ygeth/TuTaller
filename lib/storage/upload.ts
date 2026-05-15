@@ -46,7 +46,7 @@ export async function deleteTenantAsset(path: string) {
   return { success: true };
 }
 
-export function getTenantAssetUrl(path: string) {
+export async function getTenantAssetUrl(path: string) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   return `${supabaseUrl}/storage/v1/object/public/tenant-assets/${path}`;
 }
