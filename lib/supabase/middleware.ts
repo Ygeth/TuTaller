@@ -43,5 +43,26 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Check if workshop owner needs to complete onboarding
+  if (user && isProtectedRoute && !request.nextUrl.pathname.startsWith("/admin/onboarding")) {
+    const userType = user.user_metadata?.user_type;
+    
+    if (userType === "workshop") {
+      // Check if user has a tenant
+      const { data: tenantMember } = await supabase
+        .from("tenant_members")
+        .select("tenant_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (!tenantMember) {
+        // Workshop owner without tenant -> redirect to onboarding
+        const url = request.nextUrl.clone();
+        url.pathname = "/admin/onboarding";
+        return NextResponse.redirect(url);
+      }
+    }
+  }
+
   return supabaseResponse;
 }

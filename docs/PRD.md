@@ -602,23 +602,19 @@ Estas features se consideran para versiones futuras:
 
 ### 9.2 Planes SaaS de la plataforma
 
-| Plan | Precio | Funcionalidades |
-|------|--------|------------------|
-| **Listed** (gratis) | 0 €/mes | Ficha básica en el buscador (nombre, dirección, descripción). Sin reservas. CTA de captación. |
-| **Starter** | TBD | Perfil completo, catálogo de servicios, sistema de reservas, calendario, notificaciones email. |
-| **Professional** | TBD | Todo Starter + suscripciones de clientes, facturación, analytics básico. |
-| **Enterprise** | TBD | Todo Professional + dominio custom, API access, soporte prioritario, analytics avanzado. |
-
-> Los precios y límites exactos de cada plan se definirán antes del lanzamiento.
+| Plan | Precio mensual | Precio anual (2 meses gratis) | Límites | Funcionalidades |
+|------|----------------|-------------------------------|---------|------------------|
+| **Listed** (gratis) | 0 € | 0 € | Sin límites | Ficha básica en el buscador (nombre, dirección, descripción). Sin reservas. CTA de captación. |
+| **Starter** | 29 € | 290 € | 100 reservas/mes, 50 servicios en catálogo | Perfil completo, catálogo de servicios, sistema de reservas, calendario, notificaciones email. |
+| **Professional** | 79 € | 790 € | 500 reservas/mes, 200 servicios en catálogo, 100 suscripciones activas | Todo Starter + suscripciones de clientes, facturación, analytics básico. |
+| **Enterprise** | 199 € | 1.990 € | Ilimitado | Todo Professional + dominio custom, API access, soporte prioritario, analytics avanzado. |
 
 ### 9.3 Riesgos y decisiones pendientes
 
 | # | Tema | Opciones | Estado |
 |---|------|----------|--------|
 | 1 | **Dominio custom por taller** | ¿Permitir que un taller use su dominio propio apuntando a TuTaller? | ⏳ Futuro |
-| 2 | **Precios de planes** | Definir pricing de Starter / Professional / Enterprise | ⏳ Pendiente |
-| 3 | **Límites por plan** | Nº máximo de citas/mes, servicios en catálogo, etc. por nivel | ⏳ Pendiente |
-| 4 | **Fuente de talleres listados** | ¿Scraping de directorios? ¿Alta manual? ¿Importación CSV? | ⏳ Pendiente |
+| 2 | **Fuente de talleres listados** | ¿Scraping de directorios? ¿Alta manual? ¿Importación CSV? | ⏳ Pendiente (CSV import implementado) |
 
 ---
 

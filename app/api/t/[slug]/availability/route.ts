@@ -6,10 +6,10 @@ import { isValid } from "date-fns";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const { slug } = params;
+    const { slug } = await params;
     const searchParams = request.nextUrl.searchParams;
     const date = searchParams.get("date");
 

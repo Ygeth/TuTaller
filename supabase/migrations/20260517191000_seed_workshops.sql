@@ -1,0 +1,18 @@
+-- Seed sample workshops with different plans and locations
+-- Coordinates are approximate for major Spanish cities
+
+INSERT INTO tenants (name, slug, description, address, city, province, postal_code, phone, email, logo_url, cover_url, latitude, longitude, plan, is_active) VALUES
+-- Associated workshops (Starter+)
+('Taller López', 'taller-lopez-madrid', 'Taller mecánico especializado en coches europeos. Más de 20 años de experiencia.', 'Calle Mayor 45', 'Madrid', 'Madrid', '28013', '+34 912 345 678', 'info@tallerlopez.com', 'https://via.placeholder.com/200x200/FF6B35/FFFFFF?text=TL', 'https://via.placeholder.com/1200x400/FF6B35/FFFFFF?text=Taller+Lopez', 40.4168, -3.7038, 'professional', true),
+('AutoFix Barcelona', 'autofix-barcelona', 'Reparación rápida y mantenimiento integral. Servicio de garantía oficial.', 'Avinguda Diagonal 234', 'Barcelona', 'Barcelona', '08007', '+34 934 567 890', 'contacto@autofixbcn.com', 'https://via.placeholder.com/200x200/2563EB/FFFFFF?text=AF', 'https://via.placeholder.com/1200x400/2563EB/FFFFFF?text=AutoFix', 41.3851, 2.1734, 'starter', true),
+('Mecánica Valencia', 'mecanica-valencia', 'Expertos en frenos, cambio de aceite y revisión general. Precios competitivos.', 'Calle Colón 78', 'Valencia', 'Valencia', '46004', '+34 963 456 789', 'mecanica@valencia.es', 'https://via.placeholder.com/200x200/10B981/FFFFFF?text=MV', 'https://via.placeholder.com/1200x400/10B981/FFFFFF?text=Mecanica+Valencia', 39.4699, -0.3763, 'professional', true),
+('Taller Eléctrico Sevilla', 'taller-electrico-sevilla', 'Especialistas en electricidad automotriz y diagnosis computarizada.', 'Calle San Fernando 12', 'Sevilla', 'Sevilla', '41004', '+34 955 123 456', 'electric@sevilla.com', 'https://via.placeholder.com/200x200/8B5CF6/FFFFFF?text=TE', 'https://via.placeholder.com/1200x400/8B5CF6/FFFFFF?text=Taller+Electrico', 37.3891, -5.9845, 'enterprise', true),
+('Garaje Bilbao', 'garaje-bilbao', 'Mantenimiento preventivo y reparación de vehículos. Servicio VIP.', 'Gran Vía 56', 'Bilbao', 'Bizkaia', '48009', '+34 944 789 012', 'info@garajebilbao.com', 'https://via.placeholder.com/200x200/EC4899/FFFFFF?text=GB', 'https://via.placeholder.com/1200x400/EC4899/FFFFFF?text=Garaje+Bilbao', 43.2630, -2.9350, 'starter', true),
+('Taller Málaga', 'taller-malaga', 'Reparación de aire acondicionado y mecánica general en la Costa del Sol.', 'Paseo de la Reforma 34', 'Málaga', 'Málaga', '29001', '+34 952 345 678', 'malaga@taller.es', 'https://via.placeholder.com/200x200/F59E0B/FFFFFF?text=TM', 'https://via.placeholder.com/1200x400/F59E0B/FFFFFF?text=Taller+Malaga', 36.7213, -4.4214, 'professional', true),
+
+-- Listed workshops (free plan - lead magnet)
+('Taller Centro Zaragoza', 'taller-centro-zaragoza', 'Taller de confianza en el centro de Zaragoza', 'Calle Coso 23', 'Zaragoza', 'Zaragoza', '50001', '+34 976 123 456', 'centro@zagoza.es', NULL, NULL, 41.6488, -0.8891, 'listed', true),
+('Auto Reparación Murcia', 'auto-reparacion-murcia', 'Servicio de reparación automotriz', 'Avenida de la Constitución 45', 'Murcia', 'Murcia', '30008', '+34 968 456 789', 'murcia@auto.es', NULL, NULL, 37.9922, -1.1307, 'listed', true),
+('Mecánica Rápida Alicante', 'mecanica-rapida-alicante', 'Reparaciones rápidas y económicas', 'Calle Maisonnave 12', 'Alicante', 'Alicante', '03001', '+34 965 789 012', 'rapida@alicante.es', NULL, NULL, 38.3452, -0.4810, 'listed', true),
+('Taller Valladolid', 'taller-valladolid', 'Mantenimiento de vehículos en Valladolid', 'Paseo de Zorrilla 67', 'Valladolid', 'Valladolid', '47014', '+34 983 234 567', 'valladolid@taller.es', NULL, NULL, 41.6552, -4.7237, 'listed', true)
+ON CONFLICT (slug) DO NOTHING;

@@ -4,7 +4,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
-import { Calendar, Clock, Save, Plus, Trash2 } from "lucide-react";
+import { Calendar, Clock, Save, Plus, Trash2, X } from "lucide-react";
 import { CalendarConfig, WorkingHoursDay } from "@/types/calendar";
 import { 
   getCalendarConfigForAdmin, 
@@ -15,8 +15,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const DAYS = [
   { key: "mon" as const, label: "Lunes" },
@@ -34,6 +42,7 @@ export default function CalendarConfigPage() {
   const [config, setConfig] = useState<CalendarConfig | null>(null);
   const [saving, setSaving] = useState(false);
   const [newBlockDate, setNewBlockDate] = useState("");
+  const [showBlockedDates, setShowBlockedDates] = useState(false);
 
   useEffect(() => {
     if (!loading && !isTenantAdmin) {
@@ -86,10 +95,6 @@ export default function CalendarConfigPage() {
     });
   };
 
-  const getWorkingHoursKey = (dayKey: string): keyof CalendarConfig["working_hours"] => {
-    return dayKey as keyof CalendarConfig["working_hours"];
-  };
-
   const handleBlockDate = async () => {
     if (!newBlockDate || !config) return;
     
@@ -120,7 +125,7 @@ export default function CalendarConfigPage() {
   if (loading || !isTenantAdmin) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-orange-500"></div>
       </div>
     );
   }
@@ -128,34 +133,32 @@ export default function CalendarConfigPage() {
   if (!config) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p>Cargando configuración...</p>
+        <p className="text-sm">Cargando configuración...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-3">
-          <Calendar className="h-8 w-8" />
+    <div className="space-y-4">
+      <div className="space-y-1">
+        <h1 className="font-display font-bold text-2xl text-neutral-900 dark:text-white flex items-center gap-2">
+          <Calendar className="h-5 w-5" />
           Configuración de Calendario
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="font-body text-sm text-neutral-600 dark:text-neutral-400">
           Configura los horarios de trabajo, capacidad y duración de las citas
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Configuración General</CardTitle>
-          <CardDescription>
-            Ajusta la capacidad por franja horaria y la duración de cada cita
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <div className="p-4 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-4">
+        {/* General Config */}
+        <div>
+          <h2 className="font-display font-semibold text-sm text-neutral-900 dark:text-white mb-3">Configuración General</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="slot-capacity">Capacidad por franja</Label>
+            <div>
+              <label htmlFor="slot-capacity" className="block font-body font-medium text-xs text-neutral-700 dark:text-neutral-300 mb-1">
+                Capacidad por franja
+              </label>
               <Input
                 id="slot-capacity"
                 type="number"
@@ -164,14 +167,17 @@ export default function CalendarConfigPage() {
                 onChange={(e) =>
                   setConfig({ ...config, slot_capacity: parseInt(e.target.value) || 1 })
                 }
+                className="text-sm"
               />
-              <p className="text-sm text-gray-500">
-                Número máximo de citas simultáneas por franja horaria
+              <p className="font-body text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">
+                Máximo de citas simultáneas por franja
               </p>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="slot-duration">Duración de cita (minutos)</Label>
+            <div>
+              <label htmlFor="slot-duration" className="block font-body font-medium text-xs text-neutral-700 dark:text-neutral-300 mb-1">
+                Duración de cita (minutos)
+              </label>
               <Input
                 id="slot-duration"
                 type="number"
@@ -181,110 +187,123 @@ export default function CalendarConfigPage() {
                 onChange={(e) =>
                   setConfig({ ...config, slot_duration: parseInt(e.target.value) || 60 })
                 }
+                className="text-sm"
               />
-              <p className="text-sm text-gray-500">
-                Duración de cada cita en minutos
-              </p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Clock className="h-5 w-5" />
+        {/* Working Hours Table */}
+        <div>
+          <h2 className="font-display font-semibold text-sm text-neutral-900 dark:text-white mb-3 flex items-center gap-2">
+            <Clock className="h-4 w-4" />
             Horarios de Trabajo
-          </CardTitle>
-          <CardDescription>
-            Configura los horarios de apertura y cierre para cada día de la semana
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {DAYS.map((day) => (
-            <div key={day.key} className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center p-4 bg-gray-50 rounded-lg">
-              <div className="font-semibold">{day.label}</div>
-              <div className="space-y-2">
-                <Label htmlFor={`${day.key}-start`}>Hora de apertura</Label>
-                <Input
-                  id={`${day.key}-start`}
-                  type="time"
-                  value={config.working_hours[day.key].start || ""}
-                  onChange={(e) =>
-                    handleDayChange(day.key, "start", e.target.value)
-                  }
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor={`${day.key}-end`}>Hora de cierre</Label>
-                <Input
-                  id={`${day.key}-end`}
-                  type="time"
-                  value={config.working_hours[day.key].end || ""}
-                  onChange={(e) =>
-                    handleDayChange(day.key, "end", e.target.value)
-                  }
-                />
-              </div>
-            </div>
-          ))}
-          <p className="text-sm text-gray-500">
+          </h2>
+          <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-neutral-50 dark:bg-neutral-800/50">
+                  <TableHead className="font-display font-semibold text-xs text-neutral-900 dark:text-white">Día</TableHead>
+                  <TableHead className="font-display font-semibold text-xs text-neutral-900 dark:text-white">Apertura</TableHead>
+                  <TableHead className="font-display font-semibold text-xs text-neutral-900 dark:text-white">Cierre</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {DAYS.map((day) => (
+                  <TableRow key={day.key} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <TableCell className="font-body text-xs font-medium text-neutral-900 dark:text-white">
+                      {day.label}
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        id={`${day.key}-start`}
+                        type="time"
+                        value={config.working_hours[day.key].start || ""}
+                        onChange={(e) =>
+                          handleDayChange(day.key, "start", e.target.value)
+                        }
+                        className="text-xs h-8"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        id={`${day.key}-end`}
+                        type="time"
+                        value={config.working_hours[day.key].end || ""}
+                        onChange={(e) =>
+                          handleDayChange(day.key, "end", e.target.value)
+                        }
+                        className="text-xs h-8"
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+          <p className="font-body text-[10px] text-neutral-500 dark:text-neutral-400 mt-2">
             Tip: Para indicar que no se trabaja un día, establece la hora de apertura y cierre igual (ej: 00:00 - 00:00)
           </p>
-        </CardContent>
-      </Card>
+        </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Fechas Bloqueadas</CardTitle>
-          <CardDescription>
-            Bloquea fechas específicas (vacaciones, festivos, mantenimiento)
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2">
-            <Input
-              type="date"
-              value={newBlockDate}
-              onChange={(e) => setNewBlockDate(e.target.value)}
-            />
-            <Button onClick={handleBlockDate} disabled={!newBlockDate}>
-              <Plus className="h-4 w-4 mr-2" />
-              Bloquear
-            </Button>
-          </div>
+        {/* Blocked Dates - Collapsible */}
+        <Collapsible open={showBlockedDates} onOpenChange={setShowBlockedDates}>
+          <CollapsibleTrigger asChild>
+            {!showBlockedDates && (
+              <button className="flex items-center gap-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors">
+                <Plus className="h-4 w-4" />
+                Gestionar fechas bloqueadas
+              </button>
+            )}
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+              <div className="flex gap-2">
+                <Input
+                  type="date"
+                  value={newBlockDate}
+                  onChange={(e) => setNewBlockDate(e.target.value)}
+                  className="text-sm flex-1"
+                />
+                <Button onClick={handleBlockDate} disabled={!newBlockDate} size="sm" className="px-3">
+                  <Plus className="h-3.5 w-3.5 mr-1" />
+                  Bloquear
+                </Button>
+              </div>
 
-          {config.blocked_dates.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-              {config.blocked_dates
-                .sort()
-                .map((date) => (
-                  <div
-                    key={date}
-                    className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded-lg"
-                  >
-                    <span className="text-sm">{date}</span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleUnblockDate(date)}
-                    >
-                      <Trash2 className="h-4 w-4 text-red-600" />
-                    </Button>
-                  </div>
-                ))}
+              {config.blocked_dates.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {config.blocked_dates
+                    .sort()
+                    .map((date) => (
+                      <div
+                        key={date}
+                        className="flex items-center gap-1 px-2 py-1 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md text-xs"
+                      >
+                        <span className="font-body text-xs text-neutral-900 dark:text-white">{date}</span>
+                        <button
+                          onClick={() => handleUnblockDate(date)}
+                          className="text-red-600 hover:text-red-700 transition-colors"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                </div>
+              ) : (
+                <p className="font-body text-xs text-neutral-500 dark:text-neutral-400">No hay fechas bloqueadas</p>
+              )}
             </div>
-          ) : (
-            <p className="text-sm text-gray-500">No hay fechas bloqueadas</p>
-          )}
-        </CardContent>
-      </Card>
+          </CollapsibleContent>
+        </Collapsible>
 
-      <div className="flex justify-end">
-        <Button onClick={handleSave} disabled={saving} size="lg">
-          <Save className="h-4 w-4 mr-2" />
-          {saving ? "Guardando..." : "Guardar Configuración"}
-        </Button>
+        {/* Save Button */}
+        <div className="flex justify-end pt-2 border-t border-neutral-200 dark:border-neutral-700">
+          <Button onClick={handleSave} disabled={saving} className="px-4 py-2">
+            <Save className="h-4 w-4 mr-2" />
+            {saving ? "Guardando..." : "Guardar"}
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -1,11 +1,72 @@
+"use client";
+
 import { signIn, signInWithGoogle } from "@/lib/auth/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function LoginPage() {
+  const { isAuthenticated, isWorkshopOwner, tenantId, loading } = useAuth();
+  const router = useRouter();
+  const searchParams = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+  const userType = searchParams.get('type');
+  const isWorkshop = userType === 'workshop';
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Show loading state while auth is initializing
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+        <div className="animate-pulse">Cargando...</div>
+      </div>
+    );
+  }
+
+  // If already authenticated, redirect immediately (only on initial load)
+  if (isAuthenticated) {
+    if (isWorkshopOwner && !tenantId) {
+      router.push("/admin/onboarding");
+    } else if (isWorkshopOwner && tenantId) {
+      router.push("/admin");
+    } else {
+      router.push("/");
+    }
+    return null;
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const result = await signIn(formData);
+
+      if (result?.error) {
+        setError(result.error);
+        setIsSubmitting(false);
+      } else if (result?.success && result?.redirectTo) {
+        // Successful login - redirect
+        router.push(result.redirectTo);
+        router.refresh();
+      }
+    } catch (err) {
+      setError("Error al iniciar sesión. Por favor intenta de nuevo.");
+      setIsSubmitting(false);
+    }
+  };
+
+  if (isAuthenticated) {
+    return null; // Will redirect via useEffect
+  }
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <Card className="w-full max-w-md">
@@ -14,7 +75,12 @@ export default function LoginPage() {
           <CardDescription>Accede a tu cuenta de TuTaller</CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={signIn} className="space-y-4">
+          {error && (
+            <div className="mb-4 p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
+              {error}
+            </div>
+          )}
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -29,8 +95,8 @@ export default function LoginPage() {
               <Label htmlFor="password">Contraseña</Label>
               <Input id="password" name="password" type="password" required />
             </div>
-            <Button type="submit" className="w-full">
-              Iniciar Sesión
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
+              {isSubmitting ? "Iniciando sesión..." : "Iniciar Sesión"}
             </Button>
           </form>
 
@@ -44,7 +110,7 @@ export default function LoginPage() {
           </div>
 
           <form action={signInWithGoogle}>
-            <Button type="submit" variant="outline" className="w-full">
+            <Button type="submit" variant="outline" className="w-full" disabled={isSubmitting}>
               <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -69,7 +135,10 @@ export default function LoginPage() {
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
             ¿No tienes cuenta?{" "}
-            <Link href="/registro" className="underline hover:text-primary">
+            <Link 
+              href={`/registro${isWorkshop ? '?type=workshop' : ''}`}
+              className="underline hover:text-primary"
+            >
               Regístrate
             </Link>
           </p>

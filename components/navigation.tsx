@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@/hooks/use-auth";
+import { signOut } from "@/lib/auth/actions";
 
 export default function Navigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { user, isAuthenticated, isTenantAdmin } = useAuth();
 
   const navItems = [
     { href: "/", label: "Inicio" },
@@ -14,6 +19,24 @@ export default function Navigation() {
     { href: "/como-funciona", label: "Cómo Funciona" },
     { href: "/para-talleres", label: "Para Talleres" },
   ];
+
+  const handleSignOut = async () => {
+    setIsLoggingOut(true);
+    try {
+      const result = await signOut();
+      if (result?.success && result?.redirectTo) {
+        // Use router for client-side navigation
+        router.push(result.redirectTo);
+        router.refresh();
+      } else if (result?.error) {
+        console.error("Logout error:", result.error);
+        setIsLoggingOut(false);
+      }
+    } catch (err) {
+      console.error("Logout error:", err);
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200 dark:bg-gray-900/80 dark:border-gray-800">
@@ -49,20 +72,50 @@ export default function Navigation() {
 
           {/* Auth Buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link
-              href="/login"
-              className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
-              style={{ fontFamily: "DM Sans, sans-serif" }}
-            >
-              Iniciar Sesión
-            </Link>
-            <Link
-              href="/registro"
-              className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors"
-              style={{ fontFamily: "DM Sans, sans-serif" }}
-            >
-              Registrarse
-            </Link>
+            {isAuthenticated ? (
+              <>
+                {isTenantAdmin && (
+                  <Link
+                    href="/admin"
+                    className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    Panel Admin
+                  </Link>
+                )}
+                <Link
+                  href="/perfil"
+                  className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                  style={{ fontFamily: "DM Sans, sans-serif" }}
+                >
+                  Mi Perfil
+                </Link>
+                <button
+                  onClick={handleSignOut}
+                  className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                  style={{ fontFamily: "DM Sans, sans-serif" }}
+                >
+                  Cerrar Sesión
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                  style={{ fontFamily: "DM Sans, sans-serif" }}
+                >
+                  Iniciar Sesión
+                </Link>
+                <Link
+                  href="/registro"
+                  className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors"
+                  style={{ fontFamily: "DM Sans, sans-serif" }}
+                >
+                  Registrarse
+                </Link>
+              </>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -107,22 +160,57 @@ export default function Navigation() {
               </Link>
             ))}
             <div className="pt-4 space-y-3">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
-              >
-                Iniciar Sesión
-              </Link>
-              <Link
-                href="/registro"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors text-center"
-                style={{ fontFamily: "DM Sans, sans-serif" }}
-              >
-                Registrarse
-              </Link>
+              {isAuthenticated ? (
+                <>
+                  {isTenantAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                      style={{ fontFamily: "DM Sans, sans-serif" }}
+                    >
+                      Panel Admin
+                    </Link>
+                  )}
+                  <Link
+                    href="/perfil"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    Mi Perfil
+                  </Link>
+                  <button
+                    onClick={() => {
+                      handleSignOut();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors w-full text-left"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    Cerrar Sesión
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-orange-500 transition-colors"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    Iniciar Sesión
+                  </Link>
+                  <Link
+                    href="/registro"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium rounded-lg transition-colors text-center"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  >
+                    Registrarse
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         )}

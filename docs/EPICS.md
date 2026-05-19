@@ -111,7 +111,7 @@
 | T1.2.5 | Admin: página de configuración de calendario (horario, capacidad, duración de slot) | ✅ | Alta | T1.2.1, T0.4.6 |
 | T1.2.6 | Admin: bloquear/desbloquear fechas manualmente | ✅ | Media | T1.2.5 |
 
-### E1.3 — Flujo de Reserva
+### E1.3 — Flujo de Reserva ✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -129,7 +129,7 @@
 | T1.3.12 | Página de confirmación post-reserva | Media | T1.3.9 |
 | T1.3.13 | Opción de pago en efectivo (sin Stripe, cita queda como `pending`) | Media | T1.3.9 |
 
-### E1.4 — Panel Admin: Gestión de Citas
+### E1.4 — Panel Admin: Gestión de Citas ✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -141,7 +141,7 @@
 | T1.4.6 | Admin: vista de calendario semanal/mensual con citas | Media | T1.4.2 |
 | T1.4.7 | Realtime: suscripción a nuevas citas (Supabase Realtime) | Baja | T1.4.2 |
 
-### E1.5 — Panel Admin: Configuración del Taller
+### E1.5 — Panel Admin: Configuración del Taller✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -150,15 +150,15 @@
 | T1.5.3 | Admin: configuración de emails de notificación (admin emails) | Media | T1.5.1 |
 | T1.5.4 | Admin: ver estado de Stripe Connect (verificado / pendiente) + link a Express Dashboard | Media | T1.5.1, E0.5 |
 
-### E1.6 — Gestión de Vehículos (Cliente)
+### E1.6 — Gestión de Vehículos (Cliente) ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T1.6.1 | Crear servicio/hook `useCars` (CRUD para el usuario autenticado) | Media | T0.2.6, T0.4.8 |
-| T1.6.2 | Perfil: sección de vehículos (listar, añadir, editar, eliminar) | Media | T1.6.1 |
-| T1.6.3 | Integrar selección de vehículo en el flujo de reserva (T1.3.7) | Media | T1.6.1, T1.3.7 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T1.6.1 | Crear servicio/hook `useCars` (CRUD para el usuario autenticado) | ✅ | Media | T0.2.6, T0.4.8 |
+| T1.6.2 | Perfil: sección de vehículos (listar, añadir, editar, eliminar) | ✅ | Media | T1.6.1 |
+| T1.6.3 | Integrar selección de vehículo en el flujo de reserva (T1.3.7) | ✅ | Media | T1.6.1, T1.3.7 |
 
-### E1.7 — Notificaciones por Email
+### E1.7 — Notificaciones por Email✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -174,7 +174,7 @@
 
 ## Fase 2 — Buscador y Público
 
-### E2.1 — Buscador de Talleres
+### E2.1 — Buscador de Talleres ✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -186,7 +186,7 @@
 | T2.1.6 | Talleres destacados en homepage (asociados con mejor plan primero) | Media | T2.1.1, T2.1.2 |
 | T2.1.7 | Paginación o infinite scroll en resultados | Media | T2.1.3 |
 
-### E2.2 — Perfil Público del Taller
+### E2.2 — Perfil Público del Taller ✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -205,7 +205,7 @@
 | T2.3.4 | Robots.txt | Media | T0.1.1 |
 | T2.3.5 | OG images dinámicas por taller (usando `next/og`) | Baja | T2.3.1 |
 
-### E2.4 — Perfil del Cliente
+### E2.4 — Perfil del Cliente ✅
 
 | ID | Tarea | Prioridad | Dependencias |
 |----|-------|-----------|--------------|
@@ -218,61 +218,49 @@
 
 ## Fase 3 — Monetización y Super Admin
 
-### E3.1 — Panel de Super Admin
+### E3.1 — Panel de Super Admin ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T3.1.1 | Layout del super admin (`/superadmin`) con sidebar | Alta | T0.4.6 |
-| T3.1.2 | Dashboard: KPIs globales (talleres activos, reservas totales, MRR, churn) | Alta | T3.1.1 |
-| T3.1.3 | Talleres asociados: listado, detalle, edición, activar/desactivar | Alta | T3.1.1 |
-| T3.1.4 | Talleres listados: gestión del directorio, alta masiva (CSV), seguimiento de contacto | Alta | T3.1.1 |
-| T3.1.5 | Usuarios: listado global, búsqueda, ver detalles y rol | Media | T3.1.1 |
-| T3.1.6 | Métricas por taller: nº citas, ingresos, estado de Stripe Connect | Media | T3.1.3 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T3.1.1 | Layout del super admin (`/superadmin`) con sidebar | ✅ | Alta | T0.4.6 |
+| T3.1.2 | Dashboard: KPIs globales (talleres activos, reservas totales, MRR, churn) | ✅ | Alta | T3.1.1 |
+| T3.1.3 | Talleres asociados: listado, detalle, edición, activar/desactivar | ✅ | Alta | T3.1.1 |
+| T3.1.4 | Talleres listados: gestión del directorio, alta masiva (CSV), seguimiento de contacto | ✅ | Alta | T3.1.1 |
+| T3.1.5 | Usuarios: listado global, búsqueda, ver detalles y rol | ✅ | Media | T3.1.1 |
+| T3.1.6 | Métricas por taller: nº citas, ingresos, estado de Stripe Connect | ✅ | Media | T3.1.3 |
 
-### E3.2 — Planes SaaS y Billing de Plataforma
+### E3.2 — Planes SaaS y Billing de Plataforma ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T3.2.1 | Definir precios y límites de cada plan (Listed, Starter, Professional, Enterprise) | Alta | — |
-| T3.2.2 | Crear Stripe Products/Prices para cada plan de plataforma | Alta | T3.2.1, T0.5.1 |
-| T3.2.3 | Página de pricing pública para talleres (`/precios` o `/para-talleres`) | Alta | T3.2.1 |
-| T3.2.4 | Flujo de suscripción: taller selecciona plan → Stripe Checkout → activación | Alta | T3.2.2 |
-| T3.2.5 | Webhook: `customer.subscription.created/updated/deleted` → actualizar `tenants.plan` | Alta | T3.2.4, T0.5.5 |
-| T3.2.6 | Middleware/guard: verificar plan del taller antes de permitir funcionalidades (reservas, catálogo, etc.) | Alta | T3.2.5 |
-| T3.2.7 | Super Admin: gestión de planes (editar precios, features por nivel) | Media | T3.1.1, T3.2.1 |
-| T3.2.8 | Taller Admin: ver plan actual, upgrade/downgrade, portal de billing Stripe | Media | T3.2.4 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T3.2.1 | Definir precios y límites de cada plan (Listed, Starter, Professional, Enterprise) | ✅ | Alta | — |
+| T3.2.2 | Crear Stripe Products/Prices para cada plan de plataforma | ✅ | Alta | T3.2.1, T0.5.1 |
+| T3.2.3 | Página de pricing pública para talleres (`/precios` o `/para-talleres`) | ✅ | Alta | T3.2.1 |
+| T3.2.4 | Flujo de suscripción: taller selecciona plan → Stripe Checkout → activación | ✅ | Alta | T3.2.2 |
+| T3.2.5 | Webhook: `customer.subscription.created/updated/deleted` → actualizar `tenants.plan` | ✅ | Alta | T3.2.4, T0.5.5 |
+| T3.2.6 | Middleware/guard: verificar plan del taller antes de permitir funcionalidades (reservas, catálogo, etc.) | ✅ | Alta | T3.2.5 |
+| T3.2.7 | Super Admin: gestión de planes (editar precios, features por nivel) | ✅ | Media | T3.1.1, T3.2.1 |
+| T3.2.8 | Taller Admin: ver plan actual, upgrade/downgrade, portal de billing Stripe | ✅ | Media | T3.2.4 |
 
-### E3.3 — Onboarding Self-Service de Talleres
+### E3.3 — Onboarding Self-Service de Talleres ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T3.3.1 | Página `/para-talleres` — landing de captación B2B | Alta | T3.2.3 |
-| T3.3.2 | Flujo de registro de taller: crear cuenta → crear tenant → seleccionar plan → Stripe Connect onboarding | Alta | E0.4, E0.5, T3.2.4 |
-| T3.3.3 | Wizard de configuración inicial del taller (datos, logo, primer servicio, horario) | Media | T3.3.2, E1.5, E1.1 |
-| T3.3.4 | Email de bienvenida al nuevo taller con guía de primeros pasos | Media | T3.3.2, T1.7.1 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T3.3.1 | Página `/para-talleres` — landing de captación B2B | ✅ | Alta | T3.2.3 |
+| T3.3.2 | Flujo de registro de taller: crear cuenta → crear tenant → seleccionar plan → Stripe Connect onboarding | ✅ | Alta | E0.4, E0.5, T3.2.4 |
+| T3.3.3 | Wizard de configuración inicial del taller (datos, logo, primer servicio, horario) | ✅ | Media | T3.3.2, E1.5, E1.1 |
+| T3.3.4 | Email de bienvenida al nuevo taller con guía de primeros pasos | ✅ | Media | T3.3.2, T1.7.1 |
 
-### E3.4 — Suscripciones de Clientes (por Taller)
+### E3.5 — Facturación ✅
 
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T3.4.1 | Admin: CRUD de tipos de suscripción del taller | Alta | T0.2.7, T1.4.1 |
-| T3.4.2 | Público: página de planes de suscripción del taller (`/t/{slug}/suscripciones`) | Alta | T3.4.1 |
-| T3.4.3 | Flujo de suscripción: cliente selecciona plan → Stripe Checkout (vía Connected Account) | Alta | T3.4.2, E0.5 |
-| T3.4.4 | Webhook: gestionar eventos de suscripción (created, updated, cancelled) → actualizar `user_subscriptions` | Alta | T3.4.3, T0.5.5 |
-| T3.4.5 | Integrar suscripción en flujo de reserva: detectar plan activo, marcar servicios incluidos | Alta | T3.4.4, E1.3 |
-| T3.4.6 | Admin: ver suscriptores activos, estados de pago | Media | T3.4.4, T1.4.1 |
-| T3.4.7 | Cliente: gestionar suscripción desde perfil (Stripe Customer Portal) | Media | T3.4.4, E2.4 |
-
-### E3.5 — Facturación
-
-| ID | Tarea | Prioridad | Dependencias |
-|----|-------|-----------|--------------|
-| T3.5.1 | Admin: generar factura desde una cita completada | Media | T0.2.9, T1.4.3 |
-| T3.5.2 | Admin: listado de facturas con filtros (fecha, estado, cliente) | Media | T3.5.1 |
-| T3.5.3 | Admin: editar y anular facturas | Media | T3.5.2 |
-| T3.5.4 | Generar PDF de factura (server-side) | Media | T3.5.1 |
-| T3.5.5 | Enviar factura por email al cliente | Baja | T3.5.4, T1.7.1 |
-| T3.5.6 | Numeración automática de facturas por taller (secuencial) | Media | T3.5.1 |
+| ID | Tarea | Estado | Prioridad | Dependencias |
+|----|-------|--------|-----------|--------------|
+| T3.5.1 | Admin: generar factura desde una cita completada | ✅ | Media | T0.2.9, T1.4.3 |
+| T3.5.2 | Admin: listado de facturas con filtros (fecha, estado, cliente) | ✅ | Media | T3.5.1 |
+| T3.5.3 | Admin: editar y anular facturas | ✅ | Media | T3.5.2 |
+| T3.5.4 | Generar PDF de factura (server-side) | ✅ | Media | T3.5.1 |
+| T3.5.5 | Enviar factura por email al cliente | ✅ | Baja | T3.5.4, T1.7.1 |
+| T3.5.6 | Numeración automática de facturas por taller (secuencial) | ✅ | Media | T3.5.1 |
 
 ---
 

@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Pencil, Trash2, Package, Euro, Clock } from "lucide-react";
+import { CatalogItem } from "@/types/booking";
+import { deleteCatalogItem } from "@/lib/catalog/actions";
+import { toast } from "sonner";
 import {
   Table,
   TableBody,
@@ -9,170 +13,154 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Pencil, Trash2, ArrowUp, ArrowDown, Package } from "lucide-react";
-import { deleteCatalogItem, reorderCatalogItems } from "@/lib/catalog/actions";
-import { toast } from "sonner";
-import { CatalogItemForm } from "./CatalogItemForm";
+import Link from "next/link";
 
 interface CatalogTableProps {
-  items: any[];
+  items: CatalogItem[];
+  onEdit?: (item: CatalogItem) => void;
+  onDelete?: (id: string) => void;
+  onRefresh?: () => void;
 }
 
-export function CatalogTable({ items }: CatalogTableProps) {
-  const [editingItem, setEditingItem] = useState<any | null>(null);
+export default function CatalogTable({ items, onEdit, onDelete, onRefresh }: CatalogTableProps) {
+  const [sortField, setSortField] = useState<keyof CatalogItem>("title");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
-  const handleDelete = async (id: string) => {
-    if (confirm("¿Estás seguro de que deseas eliminar este ítem?")) {
-      try {
-        await deleteCatalogItem(id);
-        toast.success("Ítem eliminado");
-      } catch (error) {
-        toast.error("No se pudo eliminar el ítem");
-      }
+  const handleSort = (field: keyof CatalogItem) => {
+    if (sortField === field) {
+      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+    } else {
+      setSortField(field);
+      setSortDirection("asc");
     }
   };
 
-  const handleMove = async (index: number, direction: 'up' | 'down') => {
-    const newItems = [...items];
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+  const sortedItems = [...items].sort((a, b) => {
+    const aVal = a[sortField];
+    const bVal = b[sortField];
+    
+    if (aVal === null || aVal === undefined) return 1;
+    if (bVal === null || bVal === undefined) return -1;
+    
+    if (typeof aVal === "string" && typeof bVal === "string") {
+      return sortDirection === "asc" 
+        ? aVal.localeCompare(bVal)
+        : bVal.localeCompare(aVal);
+    }
+    
+    if (typeof aVal === "number" && typeof bVal === "number") {
+      return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+    }
+    
+    return 0;
+  });
 
-    if (targetIndex < 0 || targetIndex >= newItems.length) return;
-
-    // Intercambiar elementos
-    const temp = newItems[index];
-    newItems[index] = newItems[targetIndex];
-    newItems[targetIndex] = temp;
-
-    // Preparar datos para el servidor (nuevo sort_order basado en el índice)
-    const updates = newItems.map((item, idx) => ({
-      id: item.id,
-      sort_order: idx
-    }));
+  const handleDelete = async (id: string, title: string) => {
+    if (!confirm(`¿Estás seguro de que quieres eliminar "${title}"?`)) {
+      return;
+    }
 
     try {
-      await reorderCatalogItems(updates);
-      toast.success("Orden actualizado");
+      await deleteCatalogItem(id);
+      toast.success(`"${title}" eliminado correctamente`);
+      onDelete?.(id);
+      onRefresh?.();
     } catch (error) {
-      toast.error("Error al actualizar el orden");
+      console.error("Error deleting item:", error);
+      toast.error("Error al eliminar ítem");
     }
   };
 
-  if (items.length === 0) {
-    return (
-      <div className="text-center py-16 text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-neutral-800/50 rounded-2xl border-2 border-dashed border-neutral-200 dark:border-neutral-700">
-        <Package className="h-12 w-12 mx-auto mb-4 text-neutral-400" />
-        <p className="font-body font-medium">No hay ítems en esta categoría.</p>
-        <p className="font-body text-sm mt-1">Añade tu primer ítem para comenzar.</p>
-      </div>
-    );
-  }
-
   return (
-    <>
-      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-lg overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-neutral-50 dark:bg-neutral-800/50">
-              <TableHead className="w-[40px]"></TableHead>
-              <TableHead className="font-display font-semibold text-neutral-900 dark:text-white">Título</TableHead>
-              <TableHead className="font-display font-semibold text-neutral-900 dark:text-white">Precio</TableHead>
-              <TableHead className="font-display font-semibold text-neutral-900 dark:text-white">Duración</TableHead>
-              <TableHead className="w-[100px] font-display font-semibold text-neutral-900 dark:text-white">Estado</TableHead>
-              <TableHead className="w-[70px]"></TableHead>
+    <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+      <Table>
+        <TableHeader className="bg-neutral-50 dark:bg-neutral-800/50">
+          <TableRow>
+            <TableHead 
+              className="cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-display font-semibold text-xs"
+              onClick={() => handleSort("title")}
+            >
+              Título {sortField === "title" && (sortDirection === "asc" ? "↑" : "↓")}
+            </TableHead>
+            <TableHead 
+              className="cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-display font-semibold text-xs"
+              onClick={() => handleSort("price")}
+            >
+              Precio {sortField === "price" && (sortDirection === "asc" ? "↑" : "↓")}
+            </TableHead>
+            <TableHead 
+              className="cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-display font-semibold text-xs"
+              onClick={() => handleSort("duration")}
+            >
+              Duración {sortField === "duration" && (sortDirection === "asc" ? "↑" : "↓")}
+            </TableHead>
+            <TableHead 
+              className="cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-display font-semibold text-xs"
+              onClick={() => handleSort("is_active")}
+            >
+              Estado {sortField === "is_active" && (sortDirection === "asc" ? "↑" : "↓")}
+            </TableHead>
+            <TableHead className="text-right font-display font-semibold text-xs w-[80px]"></TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {sortedItems.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={5} className="text-center py-8">
+                <div className="flex flex-col items-center gap-2">
+                  <Package className="h-8 w-8 text-neutral-400" />
+                  <p className="font-body text-xs text-neutral-600 dark:text-neutral-400">No hay ítems en el catálogo</p>
+                </div>
+              </TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((item, index) => (
+          ) : (
+            sortedItems.map((item) => (
               <TableRow key={item.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
-                <TableCell>
-                  <div className="flex flex-col gap-1">
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-6 w-6 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-orange-600 dark:hover:text-orange-400 transition-colors" 
-                      disabled={index === 0}
-                      onClick={() => handleMove(index, 'up')}
-                    >
-                      <ArrowUp className="h-3 w-3" />
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-6 w-6 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-orange-600 dark:hover:text-orange-400 transition-colors" 
-                      disabled={index === items.length - 1}
-                      onClick={() => handleMove(index, 'down')}
-                    >
-                      <ArrowDown className="h-3 w-3" />
-                    </Button>
+                <TableCell className="font-body text-xs font-medium text-neutral-900 dark:text-white">{item.title}</TableCell>
+                <TableCell className="font-body text-xs text-neutral-700 dark:text-neutral-300">
+                  <div className="flex items-center gap-1.5">
+                    <Euro className="h-3 w-3 text-neutral-500" />
+                    {item.price.toFixed(2)}
                   </div>
                 </TableCell>
-                <TableCell className="font-medium">
-                  <div className="flex items-center gap-3">
-                    {item.image_url && (
-                      <img src={item.image_url} alt="" className="w-10 h-10 object-cover rounded-lg" />
-                    )}
-                    <div>
-                      <div className="font-body font-medium text-neutral-900 dark:text-white">{item.title}</div>
-                      {item.category === 'package' && item.included_items?.length > 0 && (
-                        <div className="text-[10px] text-orange-600 font-semibold bg-orange-50 dark:bg-orange-950 px-1.5 py-0.5 rounded inline-block">
-                          Paquete: {item.included_items.length} ítems
-                        </div>
-                      )}
-                    </div>
+                <TableCell className="font-body text-xs text-neutral-700 dark:text-neutral-300">
+                  <div className="flex items-center gap-1.5">
+                    <Clock className="h-3 w-3 text-neutral-500" />
+                    {item.duration ? `${item.duration} min` : "-"}
                   </div>
                 </TableCell>
-                <TableCell className="font-body text-neutral-900 dark:text-white">{item.price.toFixed(2)} €</TableCell>
-                <TableCell className="font-body text-neutral-600 dark:text-neutral-400">{item.duration ? `${item.duration} min` : "-"}</TableCell>
                 <TableCell>
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium font-body ${item.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'}`}>
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium font-body ${
+                    item.is_active 
+                      ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                      : "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400"
+                  }`}>
                     {item.is_active ? "Activo" : "Inactivo"}
                   </span>
                 </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
-                        <span className="sr-only">Abrir menú</span>
-                        <MoreHorizontal className="h-4 w-4" />
+                <TableCell className="text-right">
+                  <div className="flex items-center justify-end gap-1">
+                    <Link href={`/admin/catalogo/${item.id}`}>
+                      <Button variant="ghost" size="sm" className="h-7 w-7 p-0 hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+                        <Pencil className="h-3 w-3" />
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel className="font-display font-semibold text-neutral-900 dark:text-white">Acciones</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => setEditingItem(item)} className="font-body hover:bg-orange-50 dark:hover:bg-orange-950/30 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
-                        <Pencil className="mr-2 h-4 w-4" />
-                        Editar
-                      </DropdownMenuItem>
-                      <DropdownMenuItem 
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 font-body transition-colors"
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        Eliminar
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                    </Link>
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => handleDelete(item.id, item.title)}
+                      className="h-7 w-7 p-0 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-
-      {editingItem && (
-        <CatalogItemForm 
-          open={!!editingItem} 
-          onOpenChange={(open) => !open && setEditingItem(null)} 
-          defaultValues={editingItem} 
-        />
-      )}
-    </>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    </div>
   );
 }

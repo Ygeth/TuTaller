@@ -1,4 +1,10 @@
-export default function Home() {
+import { getFeaturedWorkshops } from "@/lib/search/actions";
+import { TallerCard } from "@/components/search/TallerCard";
+import Link from "next/link";
+
+export default async function Home() {
+  const featuredWorkshops = await getFeaturedWorkshops(6);
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
@@ -15,36 +21,39 @@ export default function Home() {
             
             {/* Search Bar */}
             <div className="max-w-2xl mx-auto">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="text"
-                  placeholder="¿Qué necesitas reparar?"
-                  className="flex-1 px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                  style={{ fontFamily: "DM Sans, sans-serif" }}
-                />
-                <input
-                  type="text"
-                  placeholder="Tu ciudad o código postal"
-                  className="flex-1 px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                  style={{ fontFamily: "DM Sans, sans-serif" }}
-                />
-                <button className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-colors whitespace-nowrap" style={{ fontFamily: "DM Sans, sans-serif" }}>
-                  Buscar
-                </button>
-              </div>
+              <Link href="/buscar">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="text"
+                    placeholder="¿Qué necesitas reparar?"
+                    className="flex-1 px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Tu ciudad o código postal"
+                    className="flex-1 px-5 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    style={{ fontFamily: "DM Sans, sans-serif" }}
+                  />
+                  <button className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-colors whitespace-nowrap" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                    Buscar
+                  </button>
+                </div>
+              </Link>
             </div>
 
             {/* Quick Links */}
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <span className="text-sm text-gray-500 dark:text-gray-400" style={{ fontFamily: "DM Sans, sans-serif" }}>Popular:</span>
               {["Cambio de aceite", "Frenos", "Neumáticos", "ITV", "Aire acondicionado"].map((term) => (
-                <button
+                <Link
                   key={term}
+                  href={`/buscar?q=${encodeURIComponent(term)}`}
                   className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300 hover:border-orange-500 hover:text-orange-500 transition-colors"
                   style={{ fontFamily: "DM Sans, sans-serif" }}
                 >
                   {term}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -54,6 +63,38 @@ export default function Home() {
         <div className="absolute top-20 left-10 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
       </section>
+
+      {/* Featured Workshops Section */}
+      {featuredWorkshops.length > 0 && (
+        <section className="py-20 bg-white dark:bg-gray-900">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="font-bold text-3xl sm:text-4xl text-gray-900 dark:text-white mb-4" style={{ fontFamily: "Outfit, sans-serif" }}>
+                Talleres Destacados
+              </h2>
+              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" style={{ fontFamily: "DM Sans, sans-serif" }}>
+                Los mejores talleres asociados a TuTaller
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredWorkshops.map((workshop) => (
+                <TallerCard key={workshop.id} {...workshop} />
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
+              <Link
+                href="/buscar"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl transition-colors"
+                style={{ fontFamily: "DM Sans, sans-serif" }}
+              >
+                Ver todos los talleres
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Features Section */}
       <section className="py-20 bg-white dark:bg-gray-900">

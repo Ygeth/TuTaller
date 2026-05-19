@@ -46,7 +46,7 @@ export function useAuth() {
           .from("tenant_members")
           .select("tenant_id, role")
           .eq("user_id", user.id)
-          .single();
+          .maybeSingle();
 
         setTenantMember(memberData);
       }
@@ -59,10 +59,12 @@ export function useAuth() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
+      console.log("[useAuth] Auth state changed:", _event, session?.user?.email);
       setUser(session?.user ?? null);
       if (!session?.user) {
         setProfile(null);
         setTenantMember(null);
+        setLoading(false);
       } else {
         getUser();
       }
@@ -79,6 +81,7 @@ export function useAuth() {
     isAuthenticated: !!user,
     isSuperAdmin: profile?.role === "superadmin",
     isTenantAdmin: tenantMember?.role === "admin",
+    isWorkshopOwner: user?.user_metadata?.user_type === "workshop",
     tenantId: tenantMember?.tenant_id,
   };
 }
