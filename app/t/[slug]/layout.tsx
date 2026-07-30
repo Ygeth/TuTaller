@@ -1,6 +1,8 @@
 import { getTenantBySlug } from "@/lib/catalog/actions";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { CartSidebar } from "@/components/cart/CartSidebar";
+import { CartSidebarWrapper } from "@/components/cart/CartSidebarWrapper";
 
 export default async function TenantPublicLayout({
   children,
@@ -21,8 +23,11 @@ export default async function TenantPublicLayout({
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header Público */}
-      <header className="bg-white border-b sticky top-0 z-50">
+      {/* Carrito flotante (solo para talleres asociados, no en /reservar) */}
+      {isAssociated && <CartSidebarWrapper slug={slug} />}
+
+        {/* Header Público */}
+      {/* <header className="bg-white border-b sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href={`/t/${slug}`} className="flex items-center gap-3">
             {tenant.logo_url ? (
@@ -52,7 +57,7 @@ export default async function TenantPublicLayout({
             </nav>
           )}
         </div>
-      </header>
+      </header> */}
 
       {/* Contenido Principal */}
       <main className="flex-grow container mx-auto px-4 py-8">

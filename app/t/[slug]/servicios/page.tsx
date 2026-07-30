@@ -7,9 +7,10 @@ import { ArrowRight } from "lucide-react";
 export default async function PublicCatalogPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const tenant = await getTenantBySlug(params.slug);
+  const { slug } = await params;
+  const tenant = await getTenantBySlug(slug);
   if (!tenant) notFound();
 
   const items = await getPublicCatalogItems(tenant.id);
@@ -94,7 +95,7 @@ export default async function PublicCatalogPage({
                       category={item.category}
                       included_items={item.included_items}
                       all_items={items}
-                      slug={params.slug}
+                      slug={slug}
                     />
                   </div>
                 ))}
@@ -128,7 +129,7 @@ export default async function PublicCatalogPage({
                 </p>
               </div>
               <Link
-                href={`/t/${params.slug}/reservar`}
+                href={`/t/${slug}/reservar`}
                 className="flex items-center gap-2 bg-amber-600 text-white border-2 border-amber-600 px-8 py-4 font-bold text-sm uppercase tracking-widest whitespace-nowrap transition-all duration-300 hover:bg-white hover:text-amber-600 active:scale-95"
               >
                 Ir a Reservas

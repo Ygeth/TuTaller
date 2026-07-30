@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ArrowRight, Crown } from "lucide-react";
 import { ServiceCard } from "@/components/catalog/ServiceCard";
 import { ClaimWorkshopForm } from "@/components/workshop/ClaimWorkshopForm";
+import { ReserveButton } from "@/components/workshop/ReserveButton";
 
 export default async function WorkshopProfilePage({
   params,
@@ -46,21 +47,9 @@ function AssociatedProfile({
 }) {
   return (
     <div className="animate-fade-in">
-      {/* Hero Section with Cover Image */}
-      {tenant.cover_url && (
-        <div className="relative h-64 sm:h-80 bg-gradient-to-br from-stone-900 to-stone-800">
-          <img
-            src={tenant.cover_url}
-            alt={`${tenant.name} cover`}
-            className="w-full h-full object-cover opacity-80"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/90 to-transparent" />
-        </div>
-      )}
-
       {/* Header Section */}
-      <div className={`bg-white border-b-4 border-stone-800 ${tenant.cover_url ? '-mt-20 relative z-10' : ''}`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="bg-white border-b-2 border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col sm:flex-row gap-6 items-start">
             {/* Logo */}
             {tenant.logo_url && (
@@ -68,47 +57,47 @@ function AssociatedProfile({
                 <img
                   src={tenant.logo_url}
                   alt={tenant.name}
-                  className="w-24 h-24 sm:w-32 sm:h-32 object-contain rounded-lg shadow-lg border-2 border-stone-800"
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-lg shadow-md border border-neutral-200"
                 />
               </div>
             )}
 
             {/* Info */}
             <div className="flex-grow">
-              <div className="flex items-center gap-3 mb-2">
-                <h1 className="font-['DM_Serif_Display'] text-3xl sm:text-4xl font-bold text-stone-900">
+              <div className="flex items-center gap-2 mb-1">
+                <h1 className="font-display font-bold text-2xl sm:text-3xl text-neutral-900">
                   {tenant.name}
                 </h1>
                 {tenant.plan === "enterprise" && (
-                  <Crown className="w-6 h-6 text-purple-600" />
+                  <Crown className="w-5 h-5 text-purple-600" />
                 )}
               </div>
 
               {tenant.description && (
-                <p className="text-stone-600 mb-4 max-w-3xl leading-relaxed">
+                <p className="font-body text-sm text-neutral-600 mb-3 max-w-2xl">
                   {tenant.description}
                 </p>
               )}
 
               {/* Contact Info */}
-              <div className="flex flex-wrap gap-4 text-sm text-stone-700">
+              <div className="flex flex-wrap gap-3 text-xs text-neutral-600">
                 {tenant.address && (
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-amber-600" />
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-orange-500" />
                     <span>{tenant.address}</span>
                     {tenant.city && <span>, {tenant.city}</span>}
                     {tenant.province && <span>({tenant.province})</span>}
                   </div>
                 )}
                 {tenant.phone && (
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-amber-600" />
+                  <div className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-orange-500" />
                     <span>{tenant.phone}</span>
                   </div>
                 )}
                 {tenant.email && (
-                  <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-amber-600" />
+                  <div className="flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-orange-500" />
                     <span>{tenant.email}</span>
                   </div>
                 )}
@@ -117,13 +106,7 @@ function AssociatedProfile({
 
             {/* CTA Button */}
             <div className="flex-shrink-0">
-              <Link
-                href={`/t/${slug}/reservar`}
-                className="inline-flex items-center gap-2 bg-amber-600 text-white border-2 border-amber-600 px-6 py-3 font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-amber-600 active:scale-95 rounded-lg"
-              >
-                Reservar Cita
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <ReserveButton slug={slug} />
             </div>
           </div>
         </div>
@@ -131,20 +114,19 @@ function AssociatedProfile({
 
       {/* Catalog Preview Section */}
       {featuredItems.length > 0 && (
-        <section className="py-16 bg-stone-50">
+        <section className="py-12 bg-neutral-50">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-10">
+            <div className="flex items-center justify-between mb-8">
               <div>
-                <h2 className="font-['DM_Serif_Display'] text-3xl font-bold text-stone-900 mb-2">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-neutral-900">
                   Nuestros Servicios
                 </h2>
-                <div className="h-1 w-16 bg-amber-600" />
               </div>
               <Link
                 href={`/t/${slug}/servicios`}
-                className="text-stone-600 hover:text-amber-600 font-medium text-sm flex items-center gap-2 transition-colors"
+                className="text-neutral-600 hover:text-orange-500 font-body font-medium text-sm flex items-center gap-1.5 transition-colors"
               >
-                Ver todos los servicios
+                Ver todos
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -167,14 +149,10 @@ function AssociatedProfile({
               ))}
             </div>
 
-            <div className="mt-12 text-center">
-              <Link
-                href={`/t/${slug}/reservar`}
-                className="inline-flex items-center gap-2 bg-stone-900 text-white border-2 border-stone-900 px-8 py-4 font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:bg-amber-600 hover:border-amber-600 rounded-lg"
-              >
-                Ver Catálogo Completo y Reservar
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="mt-10 text-center">
+              <ReserveButton slug={slug} variant="secondary">
+                Ver Catálogo Completo
+              </ReserveButton>
             </div>
           </div>
         </section>
@@ -190,13 +168,9 @@ function AssociatedProfile({
             <p className="text-stone-500 mb-6">
               Este taller pronto publicará sus servicios.
             </p>
-            <Link
-              href={`/t/${slug}/reservar`}
-              className="inline-flex items-center gap-2 bg-amber-600 text-white border-2 border-amber-600 px-6 py-3 font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-amber-600 rounded-lg"
-            >
+            <ReserveButton slug={slug}>
               Contactar directamente
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            </ReserveButton>
           </div>
         </section>
       )}

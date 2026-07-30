@@ -18,9 +18,10 @@ type CatalogItem = Database["public"]["Tables"]["catalog_items"]["Row"];
 interface BookingWizardProps {
   tenant: Tenant;
   catalogItems: CatalogItem[];
+  preSelectedServiceIds?: string[];
 }
 
-export function BookingWizard({ tenant, catalogItems }: BookingWizardProps) {
+export function BookingWizard({ tenant, catalogItems, preSelectedServiceIds = [] }: BookingWizardProps) {
   const [step, setStep] = useState<BookingStep>("services");
   const [bookingState, setBookingState] = useState<BookingState>({
     step: "services",
@@ -37,12 +38,36 @@ export function BookingWizard({ tenant, catalogItems }: BookingWizardProps) {
   });
 
   const { user, profile } = useAuth();
-  const { setTenantId, clearCart } = useCartStore();
+  const { setTenantId, clearCart, addItem, items } = useCartStore();
 
   // Initialize cart with tenant ID
   useEffect(() => {
     setTenantId(tenant.id);
   }, [tenant.id, setTenantId]);
+
+  // Pre-load services from URL
+  useEffect(() => {
+    if (preSelectedServiceIds.length > 0 && catalogItems.length > 0) {
+      // Only add if cart is empty to avoid duplicates
+      if (items.length === 0) {
+        preSelectedServiceIds.forEach((serviceId) => {
+          const catalogItem = catalogItems.find((item) => item.id === serviceId);
+          if (catalogItem) {
+            addItem({
+              catalog_item_id: catalogItem.id,
+              title: catalogItem.title,
+              description: catalogItem.description,
+              price: catalogItem.price,
+              category: catalogItem.category,
+              duration: catalogItem.duration,
+              image_url: catalogItem.image_url,
+              quantity: 1,
+            });
+          }
+        });
+      }
+    }
+  }, [preSelectedServiceIds, catalogItems, addItem, items.length]);
 
   const handleNextStep = () => {
     const steps: BookingStep[] = ["services", "datetime", "contact", "confirm"];

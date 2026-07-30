@@ -23,36 +23,33 @@ export default function BuscarPage() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-900">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="font-bold text-3xl text-gray-900 dark:text-white mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+      <div className="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-neutral-900 dark:text-white">
             Buscar Talleres
           </h1>
-          <p className="text-gray-600 dark:text-gray-400" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-            Encuentra el taller perfecto para tu vehículo
-          </p>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex flex-col lg:flex-row gap-6">
           {/* Filters Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="lg:sticky lg:top-8">
+          <aside className="lg:w-64 flex-shrink-0">
+            <div className="lg:sticky lg:top-6">
               <SearchFilters
                 onFiltersChange={setFilters}
                 initialFilters={filters}
               />
             </div>
-          </div>
+          </aside>
 
           {/* Results */}
-          <div className="lg:col-span-3">
+          <main className="flex-1 min-w-0">
             <SearchResults filters={filters} />
-          </div>
+          </main>
         </div>
       </div>
     </div>
